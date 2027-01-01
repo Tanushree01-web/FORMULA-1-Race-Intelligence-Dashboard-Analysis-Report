@@ -30,38 +30,38 @@ export const EmbeddedTableauDashboard: React.FC = () => {
   const [selectedDriverId, setSelectedDriverId] = useState<string>('hamilton');
   const [tableauLoadError, setTableauLoadError] = useState(false);
 
-  const [embedViewType, setEmbedViewType] = useState<'js' | 'iframe'>('iframe');
+  const [embedViewType, setEmbedViewType] = useState<'js' | 'iframe'>('js');
 
   // Initialize Tableau Public JavaScript Embed
   useEffect(() => {
     if (embedMode !== 'tableau' || embedViewType !== 'js') return;
 
-    const divElement = document.getElementById('viz_dashboard_container');
+    const divElement = document.getElementById('viz1798821247282');
     if (!divElement) return;
 
     const vizElement = divElement.getElementsByTagName('object')[0] as HTMLElement;
     if (!vizElement) return;
 
     if (divElement.offsetWidth > 800) {
-      vizElement.style.width = '100%';
-      vizElement.style.height = '927px';
+      vizElement.style.width = '1300px';
+      vizElement.style.height = '1127px';
     } else if (divElement.offsetWidth > 500) {
-      vizElement.style.width = '100%';
-      vizElement.style.height = '927px';
+      vizElement.style.width = '1300px';
+      vizElement.style.height = '1127px';
     } else {
       vizElement.style.width = '100%';
-      vizElement.style.height = '2127px';
+      vizElement.style.height = '1977px';
     }
 
-    // Check if script already injected
-    const existingScript = document.querySelector('script[src*="tableau.com/javascripts/api/viz_v1.js"]');
-    if (!existingScript) {
-      const scriptElement = document.createElement('script');
-      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
-      scriptElement.async = true;
-      scriptElement.onerror = () => setTableauLoadError(true);
-      vizElement.parentNode?.insertBefore(scriptElement, vizElement);
-    }
+    const scriptElement = document.createElement('script');
+    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+    scriptElement.async = true;
+    scriptElement.onerror = () => setTableauLoadError(true);
+    vizElement.parentNode?.insertBefore(scriptElement, vizElement);
+
+    return () => {
+      scriptElement.remove();
+    };
   }, [embedMode, embedViewType]);
 
   const selectedDriver = F1_DRIVERS.find((d) => d.id === selectedDriverId) || F1_DRIVERS[0];
@@ -109,7 +109,7 @@ export const EmbeddedTableauDashboard: React.FC = () => {
           </div>
 
           <a
-            href="https://public.tableau.com/views/f1_Dashboard/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+            href="https://public.tableau.com/views/F1tableau/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 rounded-xl bg-zinc-900 border border-white/10 hover:border-[#ef233c] text-zinc-400 hover:text-white transition-all flex items-center gap-1.5 text-xs font-mono-telemetry"
@@ -132,7 +132,7 @@ export const EmbeddedTableauDashboard: React.FC = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
             </div>
             <span className="text-zinc-300 font-semibold hidden sm:inline">
-              TABLEAU PUBLIC WORKBOOK: f1_Dashboard / Dashboard1
+              TABLEAU PUBLIC WORKBOOK: F1tableau / Dashboard1
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -171,7 +171,7 @@ export const EmbeddedTableauDashboard: React.FC = () => {
               </div>
 
               <a
-                href="https://public.tableau.com/views/f1_Dashboard/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+                href="https://public.tableau.com/views/F1tableau/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#ef233c] hover:underline flex items-center gap-1"
@@ -182,11 +182,11 @@ export const EmbeddedTableauDashboard: React.FC = () => {
 
             {/* Iframe Direct Embed */}
             {embedViewType === 'iframe' && (
-              <div className="w-full rounded-2xl overflow-hidden bg-black/60 border border-white/5 relative min-h-[850px] flex flex-col">
+              <div className="w-full rounded-2xl overflow-hidden bg-black/60 border border-white/5 relative min-h-[1127px] flex flex-col">
                 <iframe
                   title="Formula 1 Dashboard - Tanushree Yadav"
-                  src="https://public.tableau.com/views/f1_Dashboard/Dashboard1?:embed=yes&:showVizHome=no&:toolbar=yes&:display_count=yes&:showShareOptions=true"
-                  className="w-full flex-1 border-0 min-h-[850px] md:min-h-[920px]"
+                  src="https://public.tableau.com/views/F1tableau/Dashboard1?:embed=yes&:showVizHome=no&:toolbar=yes&:display_count=yes&:language=en-US&:showShareOptions=true"
+                  className="w-full flex-1 border-0 min-h-[1127px]"
                   allowFullScreen
                 />
               </div>
@@ -194,32 +194,41 @@ export const EmbeddedTableauDashboard: React.FC = () => {
 
             {/* Tableau Public JS API Embed */}
             {embedViewType === 'js' && (
-              <div
-                className="tableauPlaceholder w-full"
-                id="viz_dashboard_container"
-                ref={containerRef}
-                style={{ position: 'relative', width: '100%', minHeight: '850px' }}
-              >
-                <noscript>
-                  <a href="https://public.tableau.com/views/f1_Dashboard/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link">
-                    <img
-                      alt="F1 Race Intelligence Dashboard"
-                      src="https://public.tableau.com/static/images/f1/f1_Dashboard/Dashboard1/1_rss.png"
-                      style={{ border: 'none' }}
+              <div className="w-full overflow-x-auto rounded-2xl bg-black/60 border border-white/5">
+                <div
+                  className="tableauPlaceholder mx-auto"
+                  id="viz1798821247282"
+                  ref={containerRef}
+                  style={{ position: 'relative' }}
+                >
+                  <noscript>
+                    <a href="https://public.tableau.com/views/F1tableau/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link">
+                      <img
+                        alt="FORMULA 1 | RACE INTELLIGENCE DRIVER PERFORMANCE • CONSTRUCTOR STANDINGS • CIRCUIT ANALYSIS"
+                        src="https://public.tableau.com/static/images/F1/F1tableau/Dashboard1/1_rss.png"
+                        style={{ border: 'none' }}
+                      />
+                    </a>
+                  </noscript>
+                  <object className="tableauViz" style={{ display: 'none' }}>
+                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                    <param name="embed_code_version" value="3" />
+                    <param name="site_root" value="" />
+                    <param name="name" value="F1tableau/Dashboard1" />
+                    <param name="tabs" value="no" />
+                    <param name="toolbar" value="yes" />
+                    <param
+                      name="static_image"
+                      value="https://public.tableau.com/static/images/F1/F1tableau/Dashboard1/1.png"
                     />
-                  </a>
-                </noscript>
-                <object className="tableauViz" style={{ display: 'none' }}>
-                  <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
-                  <param name="embed_code_version" value="3" />
-                  <param name="site_root" value="" />
-                  <param name="name" value="f1_Dashboard/Dashboard1" />
-                  <param name="tabs" value="no" />
-                  <param name="toolbar" value="yes" />
-                  <param name="showVizHome" value="no" />
-                  <param name="display_count" value="yes" />
-                  <param name="device" value="desktop" />
-                </object>
+                    <param name="animate_transition" value="yes" />
+                    <param name="display_static_image" value="yes" />
+                    <param name="display_spinner" value="yes" />
+                    <param name="display_overlay" value="yes" />
+                    <param name="display_count" value="yes" />
+                    <param name="language" value="en-US" />
+                  </object>
+                </div>
               </div>
             )}
 

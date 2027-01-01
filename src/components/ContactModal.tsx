@@ -145,7 +145,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
         <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono-telemetry text-[11px] text-zinc-400">
           <span>Author: Tanushree Yadav</span>
           <a
-            href="https://public.tableau.com/views/f1_Dashboard/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+            href="https://public.tableau.com/views/F1tableau/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#ef233c] hover:underline flex items-center gap-1 font-bold"

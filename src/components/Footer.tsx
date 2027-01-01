@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
             <span className="text-zinc-500 uppercase tracking-widest block font-bold">WORKBOOK DIRECT LINKS</span>
             <div className="space-y-2.5">
               <a
-                href="https://public.tableau.com/views/f1_Dashboard/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+                href="https://public.tableau.com/views/F1tableau/Dashboard1?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-xl bg-zinc-950 border border-white/5 hover:border-[#ef233c]/50 flex items-center justify-between text-zinc-300 hover:text-white transition-all group"
